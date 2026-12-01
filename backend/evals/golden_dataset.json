@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q01",
+    "question": "What is Quantum Entanglement and how does it enable quantum teleportation?",
+    "expected_chunk_ids": ["physics_doc_p00_c00", "physics_doc_p00_c01"],
+    "answerable": true,
+    "category": "science"
+  },
+  {
+    "id": "q02",
+    "question": "Explain the difference between supervised and unsupervised learning with examples.",
+    "expected_chunk_ids": ["ml_intro_p00_c00", "ml_intro_p00_c02"],
+    "answerable": true,
+    "category": "ml"
+  },
+  {
+    "id": "q03",
+    "question": "What are the key provisions of the Treaty of Versailles?",
+    "expected_chunk_ids": ["history_doc_p00_c00"],
+    "answerable": true,
+    "category": "history"
+  },
+  {
+    "id": "q04",
+    "question": "How does the attention mechanism work in transformers?",
+    "expected_chunk_ids": ["transformer_doc_p00_c01", "transformer_doc_p00_c02"],
+    "answerable": true,
+    "category": "ml"
+  },
+  {
+    "id": "q05",
+    "question": "Describe the process of photosynthesis in plants.",
+    "expected_chunk_ids": ["biology_doc_p00_c00", "biology_doc_p00_c01"],
+    "answerable": true,
+    "category": "science"
+  },
+  {
+    "id": "q06",
+    "question": "What is the philosophical argument for qualia in consciousness studies?",
+    "expected_chunk_ids": ["philosophy_doc_p00_c00"],
+    "answerable": true,
+    "category": "philosophy"
+  },
+  {
+    "id": "q07",
+    "question": "Who won the FIFA World Cup in 2035 and what was the score?",
+    "expected_chunk_ids": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "q08",
+    "question": "What causes plate tectonics and how do they create earthquakes?",
+    "expected_chunk_ids": ["geology_doc_p00_c00", "geology_doc_p00_c01"],
+    "answerable": true,
+    "category": "science"
+  },
+  {
+    "id": "q09",
+    "question": "Compare REST and GraphQL API design patterns.",
+    "expected_chunk_ids": ["api_design_p00_c00", "api_design_p00_c01"],
+    "answerable": true,
+    "category": "engineering"
+  },
+  {
+    "id": "q10",
+    "question": "What is the meaning of life according to Douglas Adams?",
+    "expected_chunk_ids": [],
+    "answerable": false,
+    "category": "unanswerable"
+  }
+]

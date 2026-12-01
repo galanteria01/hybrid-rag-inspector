@@ -1,0 +1,75 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./backend/data/qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+  # Example self-hosted vLLM services — uncomment and set image/args for your models.
+  # All LLM/embedding endpoints are OpenAI-compatible (POST {base_url}/chat/completions, /embeddings)
+  # and wired via the env vars below.
+  #
+  # vllm-llm:
+  #   image: vllm/vllm-openai:latest
+  #   command: --model Qwen/Qwen2.5-7B-Instruct --dtype auto --max-model-len 8192
+  #   ports:
+  #     - "8001:8000"
+  #   volumes:
+  #     - ~/.cache/huggingface:/root/.cache/huggingface
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+  #
+  # vllm-embed:
+  #   image: vllm/vllm-openai:latest
+  #   command: --model BAAI/bge-m3 --task embed --dtype auto
+  #   ports:
+  #     - "8002:8000"
+  #   volumes:
+  #     - ~/.cache/huggingface:/root/.cache/huggingface
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+  #
+  # reranker:
+  #   # Any rerank API compatible with POST {base_url}/rerank {model, query, documents} -> {results: [{index, relevance_score}]}
+  #   # e.g. HuggingFace Text Embeddings Inference (TEI) with rerank, or a vLLM rerank endpoint
+  #   image: ghcr.io/huggingface/text-embeddings-inference:cpu-latest
+  #   command: --model-id BAAI/bge-reranker-v2-m3
+  #   ports:
+  #     - "8003:3000"
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # Uncomment one of these profiles and fill values in .env instead if preferred.
+      # OpenAI-hosted (default .env.example):
+      #   OPENAI_BASE_URL: https://api.openai.com/v1
+      # Self-hosted vLLM example (set in .env):
+      #   OPENAI_BASE_URL: http://vllm-llm:8000/v1
+      #   EMBEDDING_BASE_URL: http://vllm-embed:8000/v1
+      #   EMBEDDING_MODEL: BAAI/bge-m3
+      #   EMBEDDING_DIM: 1024
+      #   RERANKER_BASE_URL: http://reranker:3000
+    depends_on:
+      - qdrant
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
